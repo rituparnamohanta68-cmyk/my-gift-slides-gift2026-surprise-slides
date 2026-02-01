@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puzzle + Surprise Box</title>
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    background:#ffc0cb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+  }
+  #puzzle-container{
+    position:relative;
+    width:400px;
+    height:400px;
+    border:4px solid #ff69b4;
+    border-radius:20px;
+    background:#fff0f5;
+    overflow:hidden;
+  }
+  .piece{
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:linear-gradient(#ff99cc, #ff66b2);
+    color:white;
+    font-weight:bold;
+    font-size:24px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:2px solid #ff4da6;
+    border-radius:10px;
+    cursor:pointer;
+    user-select:none;
+    z-index:10;
+    text-align:center;
+    transition: opacity 1s;
+  }
+
+  #box{
+    position:absolute;
+    width:360px;
+    height:220px;
+    background:#ff69b4;
+    border-radius:15px;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    top:90px;
+    left:20px;
+    overflow:hidden;
+  }
+
+  .door{
+    position:absolute;
+    top:0;
+    width:50%;
+    height:100%;
+    background:#ff4da6;
+    transition:1.5s ease;
+    z-index:5;
+  }
+
+  .left{left:0;}
+  .right{right:0;}
+
+  .open .left{transform:translateX(-100%);}
+  .open .right{transform:translateX(100%);}
+
+  /* ✅ FIX */
+  .open .door{
+    pointer-events:none;
+  }
+
+  #open-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#fff;
+    color:#ff4da6;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+  }
+
+  #final-text{
+    display:none;
+    color:white;
+    text-align:center;
+    font-size:14px;
+    padding:15px;
+  }
+
+  #next-btn{
+    display:none;
+    margin-top:10px;
+    padding:8px 18px;
+    border:none;
+    border-radius:10px;
+    background:#fff;
+    color:#ff4da6;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:10;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="puzzle-container">
+
+  <div class="piece" id="piece1">YOU</div>
+  <div class="piece" id="piece2">COMPLETE</div>
+  <div class="piece" id="piece3">ME</div>
+  <div class="piece" id="piece4">👀🤍</div>
+
+  <div id="box">
+    <div class="door left"></div>
+    <div class="door right"></div>
+
+    <button id="open-btn" onclick="openBox()">OPEN 🙃</button>
+
+    <div id="final-text">
+      Just like each piece of this puzzle, every moment with you fits perfectly in my heart.<br>
+      Every piece, every moment, every laugh, every year - they all lead to you...<br>
+      <b>Happy Birthday My Love 🤍</b>
+    </div>
+
+    <button id="next-btn" onclick="goSlide8()">NEXT !!</button>
+  </div>
+</div>
+
+<script>
+const pieces = [
+  {id:'piece1', x:0, y:0},
+  {id:'piece2', x:200, y:0},
+  {id:'piece3', x:0, y:200},
+  {id:'piece4', x:200, y:200}
+];
+
+const container = document.getElementById('puzzle-container');
+const box = document.getElementById('box');
+const nextBtn = document.getElementById('next-btn');
+
+pieces.forEach(p=>{
+  const el = document.getElementById(p.id);
+  el.style.left = Math.random() * 150 + 'px';
+  el.style.top = Math.random() * 150 + 'px';
+  el.dataset.targetX = p.x;
+  el.dataset.targetY = p.y;
+});
+
+let dragged=null, offsetX=0, offsetY=0;
+
+pieces.forEach(p=>{
+  const el=document.getElementById(p.id);
+  el.addEventListener('mousedown',start);
+  el.addEventListener('touchstart',start);
+
+  function start(e){
+    e.preventDefault();
+    dragged=el;
+    const cx=e.clientX||e.touches[0].clientX;
+    const cy=e.clientY||e.touches[0].clientY;
+    const r=el.getBoundingClientRect();
+    offsetX=cx-r.left;
+    offsetY=cy-r.top;
+    document.addEventListener('mousemove',move);
+    document.addEventListener('mouseup',end);
+    document.addEventListener('touchmove',move,{passive:false});
+    document.addEventListener('touchend',end);
+  }
+
+  function move(e){
+    if(!dragged) return;
+    const cx=e.clientX||e.touches[0].clientX;
+    const cy=e.clientY||e.touches[0].clientY;
+    const cr=container.getBoundingClientRect();
+    dragged.style.left=cx-cr.left-offsetX+'px';
+    dragged.style.top =cy-cr.top-offsetY+'px';
+  }
+
+  function end(){
+    if(!dragged) return;
+    if(Math.abs(parseInt(dragged.style.left)-dragged.dataset.targetX)<20 &&
+       Math.abs(parseInt(dragged.style.top)-dragged.dataset.targetY)<20){
+      dragged.style.left=dragged.dataset.targetX+'px';
+      dragged.style.top =dragged.dataset.targetY+'px';
+      checkComplete();
+    }
+    dragged=null;
+    document.removeEventListener('mousemove',move);
+    document.removeEventListener('mouseup',end);
+    document.removeEventListener('touchmove',move);
+    document.removeEventListener('touchend',end);
+  }
+});
+
+function checkComplete(){
+  if(pieces.every(p=>{
+    const el=document.getElementById(p.id);
+    return el.style.left==p.x+'px' && el.style.top==p.y+'px';
+  })){
+    pieces.forEach(p=>document.getElementById(p.id).style.opacity=0);
+    setTimeout(()=>box.style.display='flex',1000);
+  }
+}
+
+function openBox(){
+  box.classList.add('open');
+  document.getElementById('open-btn').style.opacity=0;
+  setTimeout(()=>{
+    document.getElementById('final-text').style.display='block';
+    nextBtn.style.display='inline-block';
+  },1200);
+}
+
+function goSlide8(){
+  window.location.href="slide8.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide 8 - Final Emotion</title>
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    background: #e6d4ff; /* soft warm lavender */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Arial', sans-serif;
+    color:#fff;
+    overflow:hidden;
+  }
+
+  #container{
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+  }
+
+  #love-btn{
+    padding:20px 40px;
+    font-size:22px;
+    font-weight:bold;
+    background: linear-gradient(135deg,#cfa0ff,#a566ff);
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow:0 6px 15px rgba(165,102,255,0.45);
+    animation: pulse 2.5s infinite;
+    color:white;
+    transition: all 0.4s ease;
+  }
+
+  #love-btn:active{
+    transform: scale(0.96);
+  }
+
+  @keyframes pulse{
+    0%{ box-shadow:0 6px 15px rgba(165,102,255,0.45);}
+    50%{ box-shadow:0 10px 25px rgba(165,102,255,0.55);}
+    100%{ box-shadow:0 6px 15px rgba(165,102,255,0.45);}
+  }
+
+  #final-text{
+    display:none;
+    font-size:18px;
+    color:#fff;
+    max-width:85%;
+    line-height:1.5;
+    margin-top:20px;
+    transition: opacity 1s ease;
+  }
+
+  #final-small{
+    display:none;
+    font-size:14px;
+    color: rgba(255,255,255,0.5);
+    position:absolute;
+    bottom:20px;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="container">
+  <!-- Centered glowing button -->
+  <button id="love-btn" onclick="showFinal()">Tap, if you felt loved today 🤍</button>
+  
+  <!-- Paragraph that appears after tap -->
+  <div id="final-text">
+    “Then it reached where it was meant to🎂. And now, I can simply breathe, knowing it has arrived and stayed exactly where it should 💝. All the silent wishes have settled with you✨. That's all my heart asks and I ever needed .....<br><br>
+    ~ Happiest Birthday To You 🤍."
+  </div>
+
+  <!-- Optional faint bottom text -->
+  <div id="final-small">— always here</div>
+</div>
+
+<script>
+function showFinal(){
+  const btn = document.getElementById('love-btn');
+  const text = document.getElementById('final-text');
+  const small = document.getElementById('final-small');
+
+  // Fade out the button
+  btn.style.transition = 'opacity 1s';
+  btn.style.opacity = 0;
+
+  // Dim the background softly
+  document.body.style.transition = 'background 1s';
+  document.body.style.background = '#d2b3ff';
+
+  // Show final text after button fades
+  setTimeout(()=>{
+    text.style.display='block';
+    text.style.opacity=0;
+    setTimeout(()=>{ text.style.opacity=1; },50);
+
+    small.style.display='block';
+    small.style.opacity=0;
+    setTimeout(()=>{ small.style.opacity=1; },50);
+  },1000);
+}
+</script>
+
+</body>
+</html>

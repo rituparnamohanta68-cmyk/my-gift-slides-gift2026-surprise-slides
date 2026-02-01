@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slide 5 – Birthday Shayari</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #2b1055, #b83280);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .container {
+    width: 90%;
+    max-width: 800px;
+    color: #fff;
+    text-align: center;
+  }
+
+  .line {
+    opacity: 0;
+    transform: translateY(15px);
+    font-size: 20px;
+    margin: 12px 0;
+    transition: all 1.2s ease;
+  }
+
+  .line.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .signature {
+    font-size: 16px;
+    margin-top: 20px;
+    opacity: 0;
+    color: #ffd6e8;
+    transition: opacity 2s ease;
+  }
+
+  .signature.show {
+    opacity: 1;
+  }
+
+  /* NEXT button */
+  .next-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 35px;
+    font-size: 18px;
+    background: #ff4da6;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+  }
+
+  .next-btn:hover {
+    background: #ff66b2;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="line">आज दिन नहीं, एक एहसास जन्मा है,</div>
+  <div class="line">वक़्त ने तुम्हें फिर से मेरे नाम लिखा है।</div>
+  <div class="line">उम्र की हर दहलीज़ पर रोशनी साथ रहे,</div>
+  <div class="line">हर उलझन में भी सुकून की बात रहे।</div>
+  <div class="line">जो अधूरे ख़्वाब हैं, वो पूरे होते जाएँ,</div>
+  <div class="line">जो रूठी क़िस्मत है, वो पास मुस्कुराए।</div>
+  <div class="line">जन्मदिन मुबारक हो तुम्हें इस दुआ के साथ,</div>
+  <div class="line">तुम्हारा हर साल बने मेरी चाहत की सौगात।</div>
+
+  <!-- Signature line appears after last line -->
+  <div class="signature" id="signature">
+    ~ Queen of your heart 💖👀
+  </div>
+</div>
+
+<button class="next-btn" onclick="goNext()">NEXT!!</button>
+
+<script>
+  const lines = document.querySelectorAll('.line');
+  const signature = document.getElementById('signature');
+
+  lines.forEach((line, index) => {
+    setTimeout(() => {
+      line.classList.add('show');
+
+      // Show signature after last line
+      if (index === lines.length - 1) {
+        setTimeout(() => {
+          signature.classList.add('show');
+        }, 500); // slight pause after last line
+      }
+    }, index * 3000); // 3 seconds per line
+  });
+
+  function goNext() {
+    window.location.href = "slide6.html"; // Change if your Slide 6 file has a different name
+  }
+</script>
+
+</body>
+</html>

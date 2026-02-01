@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide 3 - Celebration</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ffeb3b, #ff5722);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    color: #fff;
+    transition: background 0.3s;
+  }
+
+  /* Banner */
+  #banner {
+    font-size: 2.5rem;
+    margin: 20px 0;
+    font-weight: bold;
+    text-align: center;
+    animation: bannerGlow 2s infinite alternate;
+  }
+
+  @keyframes bannerGlow {
+    0% { text-shadow: 2px 2px 5px #000; color:#fff; }
+    25% { text-shadow: 2px 2px 10px #f0f; color:#ff0; }
+    50% { text-shadow: 2px 2px 15px #0ff; color:#0f0; }
+    75% { text-shadow: 2px 2px 20px #ff0; color:#f00; }
+    100% { text-shadow: 2px 2px 25px #fff; color:#fff; }
+  }
+
+  /* Cake simulation */
+  #cake {
+    font-size: 120px;
+    position: relative;
+    margin-bottom: 10px;
+    user-select: none;
+  }
+  #flame {
+    width: 20px;
+    height: 30px;
+    background: radial-gradient(circle, #ff0, #f00);
+    border-radius: 50%;
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%) scaleY(0);
+    transition: transform 0.5s;
+  }
+
+  /* Click instruction */
+  #click-text {
+    margin: 10px 0;
+    font-size: 1.2rem;
+  }
+
+  /* Gift cover */
+  .gift-cover {
+    width: 250px;
+    height: 50px;
+    background: #8B0000;
+    border-radius: 10px;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .gift-cover span {
+    position: relative;
+    z-index: 2;
+  }
+  .gift-cover.open {
+    transform: translateY(-100%) rotateX(90deg);
+    transition: transform 0.6s, opacity 0.6s;
+    opacity: 0;
+  }
+
+  /* Option boxes */
+  .option-box {
+    width: 250px;
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    margin: -50px 0 10px 0;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    display: none;
+  }
+
+  .again {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    color: #fff;
+    display: none;
+  }
+
+  /* Confetti */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg);}
+    100% { transform: translateY(100vh) rotate(360deg);}
+  }
+
+</style>
+</head>
+<body>
+
+<div id="banner">HAPPY BIRTHDAY MY DUDU 😚</div>
+
+<div id="cake">🎂
+  <div id="flame"></div>
+</div>
+
+<div id="click-text">Click one by one 👇</div>
+
+<!-- Option 1 -->
+<div class="gift-cover" id="cover1"><span>🎁</span></div>
+<div class="option-box" id="option1">Lit the candle ✨
+  <div class="again" id="again1">(Again click)</div>
+</div>
+
+<!-- Option 2 -->
+<div class="gift-cover" id="cover2"><span>🎁</span></div>
+<div class="option-box" id="option2">Blow out the candle 🌬️
+  <div class="again" id="again2">(Again click)</div>
+</div>
+
+<!-- Option 3 -->
+<div class="gift-cover" id="cover3"><span>🎁</span></div>
+<div class="option-box" id="option3">Let's celebrate 🎉
+  <div class="again" id="again3">(Again click)</div>
+</div>
+
+<!-- Option 4 -->
+<div class="gift-cover" id="cover4"><span>🎁</span></div>
+<div class="option-box" id="option4">There is something afterwards 🫂
+  <div class="again" id="again4">(Again click)</div>
+</div>
+
+<audio id="happy-music" src="music/happy_birthday.mp3"></audio>
+
+<script>
+const flame = document.getElementById('flame');
+const music = document.getElementById('happy-music');
+
+// Function to create confetti
+function createConfetti(){
+  for(let i=0;i<50;i++){
+    let confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+    confetti.style.animationDuration = 2 + Math.random()*3 + 's';
+    document.body.appendChild(confetti);
+    setTimeout(()=>{ confetti.remove(); }, 5000);
+  }
+}
+
+// Helper function for rainbow background (Option 3)
+function rainbowBg(){
+  const colors = ['#ff4081','#03a9f4','#8bc34a','#ffc107','#e91e63','#00bcd4','#ff9800','#4caf50'];
+  let i=0;
+  const interval = setInterval(()=>{
+    document.body.style.background = colors[i];
+    i++;
+    if(i>=colors.length) clearInterval(interval);
+  },300);
+}
+
+// Function to handle option logic
+function setupOption(coverId, optionId, againId, action){
+  const cover = document.getElementById(coverId);
+  const option = document.getElementById(optionId);
+  const again = document.getElementById(againId);
+
+  cover.addEventListener('click', ()=>{
+    cover.classList.add('open');
+    setTimeout(()=>{ option.style.display = 'block'; }, 600);
+  });
+
+  option.addEventListener('click', ()=>{ again.style.display = 'block'; });
+
+  again.addEventListener('click', ()=>{
+    again.style.display = 'none';
+    action();
+  });
+}
+
+// Option 1
+setupOption('cover1', 'option1', 'again1', ()=>{
+  flame.style.transform = 'translateX(-50%) scaleY(1)';
+  createConfetti();
+});
+
+// Option 2
+setupOption('cover2', 'option2', 'again2', ()=>{
+  flame.style.transform = 'translateX(-50%) scaleY(0)';
+  music.play();
+});
+
+// Option 3
+setupOption('cover3', 'option3', 'again3', rainbowBg);
+
+// Option 4
+setupOption('cover4', 'option4', 'again4', ()=>{
+  window.location.href = 'slide4.html';
+});
+
+</script>
+
+</body>
+</html>

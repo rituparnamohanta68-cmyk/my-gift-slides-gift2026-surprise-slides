@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide 6 - Locked Surprise</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#0b1226;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, sans-serif;
+  color:white;
+}
+
+.container{
+  position:relative;
+  width:90vw;
+  height:90vh;
+  border-radius:20px;
+  overflow:hidden;
+  background:#111;
+}
+
+/* doors */
+.door{
+  position:absolute;
+  top:0;
+  width:50%;
+  height:100%;
+  background:linear-gradient(#ff7eb3,#ff4da6);
+  z-index:1;
+  transition:1.5s ease;
+}
+.left{left:0;}
+.right{right:0;}
+
+.open .left{transform:translateX(-100%);}
+.open .right{transform:translateX(100%);}
+
+/* stages */
+.stage{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+.stage.active{display:flex;}
+
+button{
+  padding:10px 18px;
+  margin:10px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.lock-btn{
+  font-size:20px;
+  background:#000;
+  color:white;
+}
+
+.yes{background:#4caf50;}
+.no{background:#f44336;}
+.back{background:#ff9800;}
+
+.gift{
+  width:90px;
+  height:90px;
+  background:#ff69b4;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  margin:15px;
+  cursor:pointer;
+}
+
+.scratch{
+  width:120px;
+  height:50px;
+  background:#999;
+  color:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.final-text{
+  font-size:14px;
+  line-height:1.35;
+  max-width:600px;
+}
+
+/* NEXT button */
+#nextBtn{
+  display:none;
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 32px;
+  font-size:18px;
+  font-weight:600;
+  background:linear-gradient(135deg,#ff4fa3,#ff2f92);
+  color:white;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  z-index:20;
+  box-shadow:0 6px 15px rgba(255,79,163,.45);
+}
+#nextBtn:active{transform:translateX(-50%) scale(0.96);}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+
+  <div class="door left"></div>
+  <div class="door right"></div>
+
+  <!-- STAGE 1 -->
+  <div class="stage active" id="s1">
+    <button class="lock-btn">LOCK 🔒</button>
+    <p>It is locked !! You want to open it ??</p>
+    <div>
+      <button class="yes" onclick="goYes()">YES</button>
+      <button class="no" onclick="goNo()">NO</button>
+    </div>
+  </div>
+
+  <!-- NO -->
+  <div class="stage" id="sNo">
+    <button class="no">How dare you😡!!</button>
+    <button class="back" onclick="back()">Get back there!!</button>
+  </div>
+
+  <!-- YES -->
+  <div class="stage" id="sYes">
+    <p><b>HINT🤔 :</b><br>CHOOSE ONE OPTION AND SCRATCH IT</p>
+    <div style="display:flex;">
+      <div class="gift" onclick="choose(1)">🎁</div>
+      <div class="gift" onclick="choose(2)">🎁</div>
+    </div>
+  </div>
+
+  <!-- SCRATCH -->
+  <div class="stage" id="scratch">
+    <div class="scratch" onclick="reveal()">scratch!</div>
+  </div>
+
+  <!-- NAME -->
+  <div class="stage" id="name">
+    <div class="lock-btn" id="nameText" onclick="unlock()"></div>
+    <p>( click it 👆 )</p>
+  </div>
+
+  <!-- FINAL -->
+  <div class="stage" id="final">
+    <div class="final-text">
+      You unlocked this, just like you unlocked your place in my life that no one else could ever reach 💖.<br><br>
+      Through all confusion, distance and silence; choosing you was never a question.<br><br>
+      Some bonds don’t need perfection, they only need honesty and courage.<br><br>
+      We have faced many things and still we stand here — choosing each other.<br><br>
+      <b>HAPPY BIRTHDAY 🤍✨</b><br><br>
+      ~ You are still my constant....
+    </div>
+  </div>
+
+  <button id="nextBtn" onclick="goToSlide7()">NEXT!!</button>
+
+</div>
+
+<script>
+let chosen="";
+
+const stages=document.querySelectorAll(".stage");
+const box=document.getElementById("box");
+const nextBtn=document.getElementById("nextBtn");
+const nameText=document.getElementById("nameText");
+
+function hideAll(){
+  stages.forEach(s=>s.classList.remove("active"));
+}
+
+function goNo(){
+  hideAll();
+  document.getElementById("sNo").classList.add("active");
+}
+
+function back(){
+  hideAll();
+  document.getElementById("s1").classList.add("active");
+}
+
+function goYes(){
+  hideAll();
+  document.getElementById("sYes").classList.add("active");
+}
+
+function choose(n){
+  chosen=n===1?"GELHI 😚":"BUGGU 😚";
+  hideAll();
+  document.getElementById("scratch").classList.add("active");
+}
+
+function reveal(){
+  hideAll();
+  nameText.innerText=chosen;
+  document.getElementById("name").classList.add("active");
+}
+
+function unlock(){
+  hideAll();
+  box.classList.add("open");
+
+  setTimeout(()=>{
+    document.getElementById("final").classList.add("active");
+
+    document.querySelectorAll(".door")
+      .forEach(d=>d.style.pointerEvents="none");
+
+    nextBtn.style.display="block";
+  },1200);
+}
+
+function goToSlide7(){
+  window.location.href="slide7.html";
+}
+</script>
+
+</body>
+</html>

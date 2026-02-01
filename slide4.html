@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Slide 4 - Message from My Heart</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fff0f5;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+    }
+
+    /* Heading always visible */
+    h1 {
+      font-size: 28px;
+      color: #ff3399;
+      margin-bottom: 20px;
+    }
+
+    /* Cover container */
+    .cover-container {
+      position: relative;
+      border: 4px solid #ff66aa;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #ffe6f2;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto 20px;
+      padding: 20px;
+      min-height: 250px;
+    }
+
+    /* Hidden message inside cover */
+    .message {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #660033;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      text-align: left;
+      padding: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Doors */
+    .door-left, .door-right {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to bottom, #ff6699, #ff99cc);
+      z-index: 2;
+      transition: transform 1.5s ease;
+      cursor: pointer;
+    }
+    .door-left { left: 0; }
+    .door-right { right: 0; }
+
+    .opened .door-left { transform: translateX(-100%); }
+    .opened .door-right { transform: translateX(100%); }
+    .opened .message { opacity: 1; }
+
+    /* Click button */
+    .click-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background-color: #ff3399;
+      color: white;
+      cursor: pointer;
+      z-index: 3;
+      transition: 0.3s;
+    }
+    .click-btn:hover { background-color: #ff66aa; }
+    .hide-btn { display: none; }
+
+    /* NEXT button below cover */
+    .next-btn {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background-color: #ff3399;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .next-btn:hover { background-color: #ff66aa; }
+
+    /* Hearts animation */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff3366;
+      animation: float 3s linear forwards;
+      z-index: 4;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-150px) scale(1.2); opacity: 0.8; }
+      100% { transform: translateY(-300px) scale(0.8); opacity: 0; }
+    }
+
+    /* Confetti animation */
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background-color: #ffcc00;
+      top: 50%;
+      left: 50%;
+      border-radius: 2px;
+      opacity: 0;
+      z-index: 4;
+    }
+    .fall {
+      animation: fall 2s ease-out forwards;
+    }
+    @keyframes fall {
+      0% { transform: translate(0,0) rotate(0deg); opacity:1; }
+      100% { transform: translate(var(--x), 300px) rotate(360deg); opacity:0; }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>A message from my heart 💌</h1>
+
+  <div class="cover-container" id="coverContainer">
+    <div class="door-left"></div>
+    <div class="door-right"></div>
+
+    <p class="message">
+      Even after all the fights, the misunderstandings, and the times we hurt each other, my love for you has never faded💖. We may have argued a lot and faced many situations that were hard to understand, but all through it, we are still here — loving each other, holding on, and choosing each other. The situation is bad, our paths are not always smooth, but every challenge reminds me that what we have is rarer than anything else. I love you not because we are perfect, but because even with all our flaws, we choose each other, again and again. Happy Birthday, my love😚💝 — through every challenge, every misunderstanding, and every silence, my heart is always yours and only yours......
+    </p>
+
+    <button class="click-btn" id="clickBtn" onclick="openDoor()">CLICK 🙃</button>
+  </div>
+
+  <!-- NEXT button -->
+  <button class="next-btn" onclick="goNext()">NEXT!!</button>
+</div>
+
+<script>
+  function openDoor() {
+    const cover = document.getElementById('coverContainer');
+    const button = document.getElementById('clickBtn');
+    cover.classList.add('opened');
+    button.classList.add('hide-btn');
+
+    // Hearts
+    for (let i = 0; i < 10; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 80 + '%';
+      heart.style.top = '90%';
+      heart.innerHTML = '💖';
+      document.body.appendChild(heart);
+      setTimeout(() => { heart.remove(); }, 3000);
+    }
+
+    // Confetti
+    for (let i = 0; i < 30; i++) {
+      const conf = document.createElement('div');
+      conf.classList.add('confetti', 'fall');
+      const x = (Math.random() * 400 - 200) + 'px';
+      conf.style.setProperty('--x', x);
+      conf.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+      conf.style.left = Math.random()*90 + '%';
+      document.body.appendChild(conf);
+      setTimeout(() => { conf.remove(); }, 2000);
+    }
+  }
+
+  function goNext() {
+    // Go to slide 5
+    window.location.href = 'slide5.html'; // Make sure slide5.html exists
+  }
+</script>
+
+</body>
+</html>

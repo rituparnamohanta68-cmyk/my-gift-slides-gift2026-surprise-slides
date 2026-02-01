@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown 💞</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe6f2, #ffd6f0);
+      overflow: hidden;
+      text-align: center;
+      color: #ff1493;
+    }
+
+    .slide {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    h1 {
+      font-size: 50px;
+      color: #ff69b4;
+      text-shadow: 3px 3px 8px rgba(255,105,180,0.5);
+      margin-bottom: 40px;
+    }
+
+    #countdown {
+      font-size: 36px;
+      margin: 30px 0;
+      font-weight: bold;
+      color: #000;
+      text-shadow: 1px 1px 2px rgba(255,192,203,0.7);
+    }
+
+    button {
+      font-size: 32px;
+      padding: 20px 60px;
+      border-radius: 30px;
+      border: 2px solid #ff69b4;
+      background-color: #ffc0cb;
+      color: white;
+      cursor: pointer;
+      box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background-color: #ff69b4;
+    }
+
+    #message {
+      font-size: 24px;
+      color: red;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slide">
+    <h1>THE COUNTDOWN GOES HERE 🥳💞</h1>
+    <div id="countdown"></div>
+    <button onclick="openGift()">ENTER 🎁</button>
+    <div id="message">(It only opens at its time!)</div>
+  </div>
+
+  <script>
+    const targetDate = new Date("February 2, 2026 00:00:00").getTime();
+    const countdownEl = document.getElementById("countdown");
+    const messageEl = document.getElementById("message");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance > 0) {
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        countdownEl.innerHTML =
+          `Time left: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+        messageEl.innerHTML = "(It only opens at its time!)";
+      } else {
+        countdownEl.innerHTML = "🎉 It's time! Click ENTER 🎁";
+        messageEl.innerHTML = "";
+      }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function openGift() {
+      const now = new Date().getTime();
+      if (now >= targetDate) {
+        alert("🎉 Surprise unlocked! 🎁💖");
+        window.location.href = "slide3.html";
+      } else {
+        alert("It only opens at its time!");
+      }
+    }
+  </script>
+
+</body>
+</html>
